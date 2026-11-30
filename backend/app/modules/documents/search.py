@@ -244,7 +244,30 @@ def search(
         index = current_index(db, document, settings)
         if index is None or index.id not in indexes or index.state != "ready":
             raise HTTPException(409, "A selected paper changed during search")
-    candidate_limit = min(MAX_CANDIDATES, max(request.limit * CANDIDATE_MULTIPLIER, request.limit))
+    return SearchResponse(
+        hits=rank_hybrid(db, indexes, request.question, vector, request.limit),
+        model=settings.embedding_model,
+        index_format=spec_for(settings).format_version,
+        skipped_documents=skipped,
+    )
+
+
+class RankingParams(BaseModel):
+    """Fusion settings. Defaults are production; the evaluation harness varies them."""
+
+    semantic_weight: float = Field(default=1.0, ge=0)
+    lexical_weight: float = Field(default=1.0, ge=0)
+    rrf_constant: int = Field(default=RRF_CONSTANT, ge=1)
+    candidate_multiplier: int = Field(default=CANDIDATE_MULTIPLIER, ge=1)
+
+
+def rank_hybrid(
+    db: Session, indexes: list[UUID], question: str, vector: list[float], limit: int,
+    params: RankingParams | None = None,
+) -> list[SearchHit]:
+    """Weighted reciprocal-rank fusion of exact vector kNN and full-text candidates."""
+    params = params or RankingParams()
+    candidate_limit = min(MAX_CANDIDATES, max(limit * params.candidate_multiplier, limit))
     statement = text(
         f"WITH query_terms AS ({QUERY_TERMS}"
         "), semantic_candidates AS ("
@@ -261,10 +284,10 @@ def search(
         " LIMIT :candidate_limit"
         "), ranked AS ("
         " SELECT chunk_id, rank AS semantic_rank, NULL::bigint AS lexical_rank, distance, "
-        " 1.0 / (:rrf_constant + rank) AS contribution FROM semantic_candidates "
+        " :semantic_weight / (:rrf_constant + rank) AS contribution FROM semantic_candidates "
         " UNION ALL "
         " SELECT chunk_id, NULL::bigint, rank, NULL::double precision, "
-        " 1.0 / (:rrf_constant + rank) FROM lexical_candidates"
+        " :lexical_weight / (:rrf_constant + rank) FROM lexical_candidates"
         "), fused AS ("
         " SELECT chunk_id, SUM(contribution) AS score, COALESCE(MIN(distance), 1.0) AS distance "
         " FROM ranked GROUP BY chunk_id"
@@ -279,15 +302,12 @@ def search(
         {
             "indexes": indexes,
             "query_vector": vector_literal(vector),
-            "question": request.question,
+            "question": question,
             "candidate_limit": candidate_limit,
-            "rrf_constant": RRF_CONSTANT,
+            "rrf_constant": params.rrf_constant,
+            "semantic_weight": params.semantic_weight,
+            "lexical_weight": params.lexical_weight,
             "limit": candidate_limit,
         },
     ).mappings()
-    return SearchResponse(
-        hits=distinct_evidence([SearchHit.model_validate(dict(row)) for row in rows], request.limit),
-        model=settings.embedding_model,
-        index_format=spec_for(settings).format_version,
-        skipped_documents=skipped,
-    )
+    return distinct_evidence([SearchHit.model_validate(dict(row)) for row in rows], limit)

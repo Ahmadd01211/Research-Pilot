@@ -1,0 +1,454 @@
+{
+ "description": "Public arXiv papers. Each case has a generic question (as asked of a chosen paper) and question_named, which names the paper or method as in a multi-paper library. Gold = current chunks of the paper containing every phrase of contains_all, or of any or_contains_all set.",
+ "papers": {
+  "transformer": {
+   "file": "arxiv-1706.03762.pdf",
+   "source": "https://arxiv.org/abs/1706.03762",
+   "sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+  },
+  "bert": {
+   "file": "arxiv-1810.04805.pdf",
+   "source": "https://arxiv.org/abs/1810.04805",
+   "sha256": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e"
+  },
+  "resnet": {
+   "file": "arxiv-1512.03385.pdf",
+   "source": "https://arxiv.org/abs/1512.03385",
+   "sha256": "1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a"
+  },
+  "adam": {
+   "file": "arxiv-1412.6980.pdf",
+   "source": "https://arxiv.org/abs/1412.6980",
+   "sha256": "eab9c73ae2ceda884b94830bda99312254bac4806f6c9f045cbab90721ecda31"
+  },
+  "gan": {
+   "file": "arxiv-1406.2661.pdf",
+   "source": "https://arxiv.org/abs/1406.2661",
+   "sha256": "ff5819e3a7b713c3bd3107b7de3d51fe0a347aa5d8444f0efdcf2345ef0a8b63"
+  },
+  "vae": {
+   "file": "arxiv-1312.6114.pdf",
+   "source": "https://arxiv.org/abs/1312.6114",
+   "sha256": "bdcb63b79ed88f64f8ee2d43a721930d01dde5441a4dba20ecaa2342b34e017c"
+  },
+  "lora": {
+   "file": "arxiv-2106.09685.pdf",
+   "source": "https://arxiv.org/abs/2106.09685",
+   "sha256": "e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a"
+  },
+  "cot": {
+   "file": "arxiv-2201.11903.pdf",
+   "source": "https://arxiv.org/abs/2201.11903",
+   "sha256": "7d9f878c23b460e4566aa4ec9201b1abfb3b8faefb2b1356e411cb90fef72a12"
+  }
+ },
+ "cases": [
+  {
+   "id": "transformer-1",
+   "paper": "transformer",
+   "type": "paraphrase",
+   "question": "Why did the authors move away from recurrent networks for sequence modelling?",
+   "contains_all": [
+    "precludes parallelization"
+   ],
+   "question_named": "Why did the Transformer authors move away from recurrent networks for sequence modelling?"
+  },
+  {
+   "id": "transformer-2",
+   "paper": "transformer",
+   "type": "numeric",
+   "question": "How many parallel attention heads does the base model use?",
+   "contains_all": [
+    "parallel attention layers, or heads"
+   ],
+   "question_named": "How many parallel attention heads does the base Transformer use?"
+  },
+  {
+   "id": "transformer-3",
+   "paper": "transformer",
+   "type": "exact",
+   "question": "What value of warmup_steps was used in the learning rate schedule?",
+   "contains_all": [
+    "warmup",
+    "4000"
+   ],
+   "question_named": "What value of warmup_steps was used in the Transformer learning rate schedule?"
+  },
+  {
+   "id": "transformer-4",
+   "paper": "transformer",
+   "type": "paraphrase",
+   "question": "How does the model know the order of tokens without recurrence or convolution?",
+   "contains_all": [
+    "relative or absolute position"
+   ],
+   "question_named": "How does the Transformer know the order of tokens without recurrence or convolution?"
+  },
+  {
+   "id": "transformer-5",
+   "paper": "transformer",
+   "type": "numeric",
+   "question": "What BLEU score did the big model reach on English-to-German translation?",
+   "contains_all": [
+    "28.4"
+   ],
+   "question_named": "What BLEU score did the big Transformer reach on English-to-German translation?"
+  },
+  {
+   "id": "bert-1",
+   "paper": "bert",
+   "type": "numeric",
+   "question": "What percentage of input tokens are masked during pre-training?",
+   "contains_all": [
+    "15%"
+   ],
+   "question_named": "What percentage of input tokens does BERT mask during pre-training?"
+  },
+  {
+   "id": "bert-2",
+   "paper": "bert",
+   "type": "paraphrase",
+   "question": "Which unsupervised tasks are used to pre-train the model?",
+   "contains_all": [
+    "next sentence prediction"
+   ],
+   "question_named": "Which unsupervised tasks are used to pre-train BERT?"
+  },
+  {
+   "id": "bert-3",
+   "paper": "bert",
+   "type": "exact",
+   "question": "How many layers and what hidden size does BERT LARGE use?",
+   "contains_all": [
+    "L=24",
+    "H=1024"
+   ],
+   "question_named": "How many layers and what hidden size does BERT LARGE use?"
+  },
+  {
+   "id": "bert-4",
+   "paper": "bert",
+   "type": "numeric",
+   "question": "What GLUE score did the large model obtain?",
+   "contains_all": [
+    "80.5"
+   ],
+   "question_named": "What GLUE score did BERT LARGE obtain?"
+  },
+  {
+   "id": "bert-5",
+   "paper": "bert",
+   "type": "paraphrase",
+   "question": "What is the main limitation of standard left-to-right language models for pre-training?",
+   "contains_all": [
+    "unidirectional"
+   ],
+   "question_named": "According to the BERT paper, what is the main limitation of standard left-to-right language models for pre-training?"
+  },
+  {
+   "id": "resnet-1",
+   "paper": "resnet",
+   "type": "paraphrase",
+   "question": "Why does adding more layers to a plain network make training error worse?",
+   "contains_all": [
+    "a degradation problem has been exposed"
+   ],
+   "question_named": "Why does adding more layers to a plain network make training error worse, according to the ResNet paper?"
+  },
+  {
+   "id": "resnet-2",
+   "paper": "resnet",
+   "type": "paraphrase",
+   "question": "How can shortcut connections help without adding parameters or computation?",
+   "contains_all": [
+    "add neither extra parameter"
+   ],
+   "question_named": "How can ResNet shortcut connections help without adding parameters or computation?"
+  },
+  {
+   "id": "resnet-3",
+   "paper": "resnet",
+   "type": "numeric",
+   "question": "What top-5 error did the ensemble achieve on the ImageNet test set?",
+   "contains_all": [
+    "3.57%"
+   ],
+   "question_named": "What top-5 error did the ResNet ensemble achieve on the ImageNet test set?"
+  },
+  {
+   "id": "resnet-4",
+   "paper": "resnet",
+   "type": "exact",
+   "question": "How many layers does the deepest network trained on CIFAR-10 have?",
+   "contains_all": [
+    "leads to a 1202-layer network"
+   ],
+   "question_named": "How many layers does the deepest ResNet trained on CIFAR-10 have?"
+  },
+  {
+   "id": "resnet-5",
+   "paper": "resnet",
+   "type": "paraphrase",
+   "question": "How did the authors make the deepest ImageNet models affordable to train?",
+   "contains_all": [
+    "deeper bottleneck architectures"
+   ],
+   "question_named": "How did the ResNet authors make the deepest ImageNet models affordable to train?"
+  },
+  {
+   "id": "adam-1",
+   "paper": "adam",
+   "type": "exact",
+   "question": "What are the default values for beta1 and beta2?",
+   "contains_all": [
+    "0.999"
+   ],
+   "question_named": "What are the default values for beta1 and beta2 in Adam?"
+  },
+  {
+   "id": "adam-2",
+   "paper": "adam",
+   "type": "paraphrase",
+   "question": "Why do the moment estimates need a correction at the start of training?",
+   "contains_all": [
+    "biased towards zero"
+   ],
+   "question_named": "Why do Adam's moment estimates need a correction at the start of training?"
+  },
+  {
+   "id": "adam-3",
+   "paper": "adam",
+   "type": "paraphrase",
+   "question": "What variant of the method is based on the infinity norm?",
+   "contains_all": [
+    "infinity norm"
+   ],
+   "question_named": "Which variant of Adam is based on the infinity norm?"
+  },
+  {
+   "id": "adam-4",
+   "paper": "adam",
+   "type": "numeric",
+   "question": "What default step size do the authors recommend?",
+   "contains_all": [
+    "0.001"
+   ],
+   "question_named": "What default step size do the Adam authors recommend?"
+  },
+  {
+   "id": "adam-5",
+   "paper": "adam",
+   "type": "paraphrase",
+   "question": "How was the optimizer evaluated on multilayer networks with dropout regularization?",
+   "contains_all": [
+    "neural networks using dropout stochastic regularization"
+   ],
+   "question_named": "How was Adam evaluated on multilayer networks with dropout regularization?"
+  },
+  {
+   "id": "gan-1",
+   "paper": "gan",
+   "type": "paraphrase",
+   "question": "What kind of game do the generator and the discriminator play?",
+   "contains_all": [
+    "minimax two-player game"
+   ],
+   "question_named": "What kind of game do the generator and the discriminator play in generative adversarial nets?"
+  },
+  {
+   "id": "gan-2",
+   "paper": "gan",
+   "type": "paraphrase",
+   "question": "Why might the generator's original objective give weak gradients early in training?",
+   "contains_all": [
+    "saturates"
+   ],
+   "question_named": "Why might the GAN generator's original objective give weak gradients early in training?"
+  },
+  {
+   "id": "gan-3",
+   "paper": "gan",
+   "type": "exact",
+   "question": "What is the global optimum of the training criterion?",
+   "contains_all": [
+    "global optimum"
+   ],
+   "question_named": "What is the global optimum of the generative adversarial nets training criterion?"
+  },
+  {
+   "id": "gan-4",
+   "paper": "gan",
+   "type": "paraphrase",
+   "question": "What are the disadvantages of the adversarial framework?",
+   "contains_all": [
+    "no explicit representation"
+   ],
+   "question_named": "What are the disadvantages of generative adversarial nets?"
+  },
+  {
+   "id": "gan-5",
+   "paper": "gan",
+   "type": "exact",
+   "question": "Which datasets were the adversarial nets trained on?",
+   "contains_all": [
+    "Toronto Face Database"
+   ],
+   "question_named": "Which datasets were generative adversarial nets trained on?"
+  },
+  {
+   "id": "vae-1",
+   "paper": "vae",
+   "type": "paraphrase",
+   "question": "How do the authors make sampling from the posterior differentiable?",
+   "contains_all": [
+    "the reparameterization trick in order to solve"
+   ],
+   "question_named": "How does auto-encoding variational Bayes make sampling from the posterior differentiable?"
+  },
+  {
+   "id": "vae-2",
+   "paper": "vae",
+   "type": "exact",
+   "question": "What does SGVB stand for?",
+   "contains_all": [
+    "Stochastic Gradient Variational Bayes"
+   ],
+   "question_named": "What does SGVB stand for?"
+  },
+  {
+   "id": "vae-3",
+   "paper": "vae",
+   "type": "paraphrase",
+   "question": "What is the role of the encoder model in the method?",
+   "contains_all": [
+    "let us introduce a recognition model"
+   ],
+   "question_named": "What is the role of the recognition model in auto-encoding variational Bayes?"
+  },
+  {
+   "id": "vae-4",
+   "paper": "vae",
+   "type": "exact",
+   "question": "Which datasets were used in the experiments?",
+   "contains_all": [
+    "Frey Face"
+   ],
+   "question_named": "Which datasets were used in the auto-encoding variational Bayes experiments?"
+  },
+  {
+   "id": "vae-5",
+   "paper": "vae",
+   "type": "paraphrase",
+   "question": "What objective is maximized to train the model?",
+   "contains_all": [
+    "lower bound on the marginal likelihood of datapoint"
+   ],
+   "question_named": "What objective is maximized to train the variational auto-encoder?"
+  },
+  {
+   "id": "lora-1",
+   "paper": "lora",
+   "type": "paraphrase",
+   "question": "Why does the method not slow down inference?",
+   "contains_all": [
+    "no additional inference latency"
+   ],
+   "question_named": "Why does LoRA not slow down inference?"
+  },
+  {
+   "id": "lora-2",
+   "paper": "lora",
+   "type": "numeric",
+   "question": "By what factor does the method reduce trainable parameters for GPT-3?",
+   "contains_all": [
+    "10,000 times"
+   ],
+   "question_named": "By what factor does LoRA reduce trainable parameters for GPT-3?"
+  },
+  {
+   "id": "lora-3",
+   "paper": "lora",
+   "type": "exact",
+   "question": "Which attention weight matrices are adapted when the parameter budget is limited?",
+   "contains_all": [
+    "we only apply lora to w q and w v"
+   ],
+   "or_contains_all": [
+    [
+     "adapting both w q and w v"
+    ]
+   ],
+   "question_named": "Which attention weight matrices does LoRA adapt when the parameter budget is limited?"
+  },
+  {
+   "id": "lora-4",
+   "paper": "lora",
+   "type": "paraphrase",
+   "question": "What hypothesis about weight updates motivates the low-rank approach?",
+   "contains_all": [
+    "change in weights during model adaptation also has a low"
+   ],
+   "question_named": "What hypothesis about weight updates motivates LoRA's low-rank approach?"
+  },
+  {
+   "id": "lora-5",
+   "paper": "lora",
+   "type": "numeric",
+   "question": "How much GPU memory does the method save when training GPT-3 175B?",
+   "contains_all": [
+    "1.2TB"
+   ],
+   "question_named": "How much GPU memory does LoRA save when training GPT-3 175B?"
+  },
+  {
+   "id": "cot-1",
+   "paper": "cot",
+   "type": "paraphrase",
+   "question": "What is chain-of-thought prompting?",
+   "contains_all": [
+    "series of intermediate reasoning steps"
+   ],
+   "question_named": "What is chain-of-thought prompting?"
+  },
+  {
+   "id": "cot-2",
+   "paper": "cot",
+   "type": "paraphrase",
+   "question": "Does chain-of-thought prompting help small language models?",
+   "contains_all": [
+    "emergent ability of model scale"
+   ],
+   "question_named": "Does chain-of-thought prompting help small language models?"
+  },
+  {
+   "id": "cot-3",
+   "paper": "cot",
+   "type": "numeric",
+   "question": "How many problems are in the GSM8K evaluation set?",
+   "contains_all": [
+    "gsm8k 1,319"
+   ],
+   "question_named": "How many problems are in the GSM8K evaluation set?"
+  },
+  {
+   "id": "cot-4",
+   "paper": "cot",
+   "type": "numeric",
+   "question": "How did PaLM 540B perform on StrategyQA compared with the prior state of the art?",
+   "contains_all": [
+    "outperforming the prior state of the art on strategyqa"
+   ],
+   "question_named": "How did PaLM 540B with chain-of-thought prompting perform on StrategyQA compared with the prior state of the art?"
+  },
+  {
+   "id": "cot-5",
+   "paper": "cot",
+   "type": "paraphrase",
+   "question": "Do the authors claim that the model is truly reasoning?",
+   "contains_all": [
+    "whether the neural network is actually"
+   ],
+   "question_named": "Do the chain-of-thought authors claim that the model is truly reasoning?"
+  }
+ ]
+}
